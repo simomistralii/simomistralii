@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="simomistralii: small, tested labs for hard problems">
 <title>simomistralii: small, tested labs for hard problems</title>
 <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05060f"/><stop offset=".55" stop-color="#0a1033"/><stop offset="1" stop-color="#180b33"/></linearGradient><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#252c63" stroke-width="1"/></pattern><radialGradient id="fade" cx=".5" cy=".5" r=".65"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="gridmask"><rect width="1200" height="400" fill="url(#fade)"/></mask><linearGradient id="title" x1="0" x2="1"><stop offset="0" stop-color="#5ef2ff"/><stop offset=".5" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5ec8"/></linearGradient><radialGradient id="glowR" cx="930" cy="200" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6d5dfc" stop-opacity=".35"/><stop offset="1" stop-color="#6d5dfc" stop-opacity="0"/></radialGradient><linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ef2ff" stop-opacity="0"/><stop offset="1" stop-color="#5ef2ff" stop-opacity=".22"/></linearGradient></defs>
-<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,'DejaVu Sans',sans-serif}@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes scan{from{transform:translateY(-60px);opacity:1}to{transform:translateY(400px);opacity:1}}.scan{opacity:0;animation:scan 7s linear infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:blink 1.1s steps(1) infinite}@keyframes gl1{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(-4px,1px)}96%{transform:translate(3px,-1px)}}@keyframes gl2{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(4px,-1px)}96%{transform:translate(-3px,1px)}}.g1{animation:gl1 6s infinite}.g2{animation:gl2 6s infinite}@keyframes cyc{0%{opacity:1}6.64%{opacity:1}7.14%,100%{opacity:0}}.cy{opacity:0;animation:cyc 42s steps(1,end) infinite}@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-box:view-box;transform-origin:930px 200px;animation:spin 40s linear infinite}.spinr{transform-box:view-box;transform-origin:930px 200px;animation:spin 16s linear infinite reverse}@keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.75;transform:scale(1.7)}}.pl{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-40}}.fl{stroke-dasharray:4 8;animation:flow 2.4s linear infinite}@keyframes core{0%,100%{opacity:.55}50%{opacity:1}}.core{animation:core 2.6s ease-in-out infinite}</style>
+<style>.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace}.s{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,'DejaVu Sans',sans-serif}@media (prefers-reduced-motion:reduce){*{animation:none!important}}@keyframes scan{from{transform:translateY(-60px);opacity:1}to{transform:translateY(400px);opacity:1}}.scan{opacity:0;animation:scan 7s linear infinite}@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.cur{animation:blink 1.1s steps(1) infinite}@keyframes gl1{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(-4px,1px)}96%{transform:translate(3px,-1px)}}@keyframes gl2{0%,92%,100%{transform:translate(0,0)}94%{transform:translate(4px,-1px)}96%{transform:translate(-3px,1px)}}.g1{animation:gl1 6s infinite}.g2{animation:gl2 6s infinite}@keyframes cyc{0%{opacity:1}6.17%{opacity:1}6.67%,100%{opacity:0}}.cy{opacity:0;animation:cyc 45s steps(1,end) infinite}@keyframes spin{to{transform:rotate(360deg)}}.spin{transform-box:view-box;transform-origin:930px 200px;animation:spin 40s linear infinite}.spinr{transform-box:view-box;transform-origin:930px 200px;animation:spin 16s linear infinite reverse}@keyframes pulse{0%,100%{opacity:.15;transform:scale(1)}50%{opacity:.75;transform:scale(1.7)}}.pl{transform-box:fill-box;transform-origin:center;animation:pulse 3s ease-in-out infinite}@keyframes flow{to{stroke-dashoffset:-40}}.fl{stroke-dasharray:4 8;animation:flow 2.4s linear infinite}@keyframes core{0%,100%{opacity:.55}50%{opacity:1}}.core{animation:core 2.6s ease-in-out infinite}</style>
 <rect width="1200" height="400" rx="18" fill="url(#bg)"/><rect width="1200" height="400" rx="18" fill="url(#grid)" mask="url(#gridmask)"/>
 <rect width="1200" height="400" rx="18" fill="url(#glowR)"/>
 <text x="70" y="96" class="m" font-size="16" fill="#8b93c9">~/simomistralii $ ls labs/</text>
@@ -28,26 +28,28 @@
 <g class="cy" style="animation-delay:33s"><text x="156" y="307" class="m" font-size="18" fill="#e6e9ff"><tspan fill="#fb7185">$</tspan> indexer-lab sync -c indexer.json</text><rect class="cur" x="533" y="292" width="10" height="20" fill="#fb7185"/></g>
 <g class="cy" style="animation-delay:36s"><text x="156" y="307" class="m" font-size="18" fill="#e6e9ff"><tspan fill="#fb923c">$</tspan> ./orchestra demo</text><rect class="cur" x="358" y="292" width="10" height="20" fill="#fb923c"/></g>
 <g class="cy" style="animation-delay:39s"><text x="156" y="307" class="m" font-size="18" fill="#e6e9ff"><tspan fill="#facc15">$</tspan> sec-lab fuzz --lab indexer-lab</text><rect class="cur" x="511" y="292" width="10" height="20" fill="#facc15"/></g>
-<rect x="70" y="346" width="82" height="28" rx="14" fill="#0e1440" stroke="#252c63"/><text x="111" y="365" text-anchor="middle" class="m" font-size="13" fill="#c3c9f5">14 labs</text>
+<g class="cy" style="animation-delay:42s"><text x="156" y="307" class="m" font-size="18" fill="#e6e9ff"><tspan fill="#c4b5fd">$</tspan> uol run examples/wallet.fr.uol --nodes nodes.toml</text><rect class="cur" x="720" y="292" width="10" height="20" fill="#c4b5fd"/></g>
+<rect x="70" y="346" width="82" height="28" rx="14" fill="#0e1440" stroke="#252c63"/><text x="111" y="365" text-anchor="middle" class="m" font-size="13" fill="#c3c9f5">15 labs</text>
 <rect x="161.51" y="346" width="177" height="28" rx="14" fill="#0e1440" stroke="#252c63"/><text x="250" y="365" text-anchor="middle" class="m" font-size="13" fill="#c3c9f5">Python · TypeScript</text>
 <rect x="348.17999999999995" y="346" width="121" height="28" rx="14" fill="#0e1440" stroke="#252c63"/><text x="409" y="365" text-anchor="middle" class="m" font-size="13" fill="#c3c9f5">MIT licensed</text>
 <rect x="479.3399999999999" y="346" width="113" height="28" rx="14" fill="#0e1440" stroke="#252c63"/><text x="536" y="365" text-anchor="middle" class="m" font-size="13" fill="#c3c9f5">open source</text>
-<polygon points="930.0,60.0 990.7,73.9 1039.5,112.7 1066.5,168.8 1066.5,231.2 1039.5,287.3 990.7,326.1 930.0,340.0 869.3,326.1 820.5,287.3 793.5,231.2 793.5,168.8 820.5,112.7 869.3,73.9" fill="none" stroke="#252c63" stroke-width="1.5"/>
-<polygon class="fl" points="930.0,60.0 990.7,73.9 1039.5,112.7 1066.5,168.8 1066.5,231.2 1039.5,287.3 990.7,326.1 930.0,340.0 869.3,326.1 820.5,287.3 793.5,231.2 793.5,168.8 820.5,112.7 869.3,73.9" fill="none" stroke="#8b7bff" stroke-width="1.5" opacity=".7"/>
+<polygon points="930.0,60.0 986.9,72.1 1034.0,106.3 1063.1,156.7 1069.2,214.6 1051.2,270.0 1012.3,313.3 959.1,336.9 900.9,336.9 847.7,313.3 808.8,270.0 790.8,214.6 796.9,156.7 826.0,106.3 873.1,72.1" fill="none" stroke="#252c63" stroke-width="1.5"/>
+<polygon class="fl" points="930.0,60.0 986.9,72.1 1034.0,106.3 1063.1,156.7 1069.2,214.6 1051.2,270.0 1012.3,313.3 959.1,336.9 900.9,336.9 847.7,313.3 808.8,270.0 790.8,214.6 796.9,156.7 826.0,106.3 873.1,72.1" fill="none" stroke="#8b7bff" stroke-width="1.5" opacity=".7"/>
 <line class="fl" x1="930" y1="200" x2="930.0" y2="60.0" stroke="#5ef2ff" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="990.7" y2="73.9" stroke="#8b7bff" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="1039.5" y2="112.7" stroke="#ff5ec8" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="1066.5" y2="168.8" stroke="#c3f75b" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="1066.5" y2="231.2" stroke="#2ee6a8" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="1039.5" y2="287.3" stroke="#4c8dff" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="990.7" y2="326.1" stroke="#ffb547" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="930.0" y2="340.0" stroke="#ff7a59" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="869.3" y2="326.1" stroke="#ffe14d" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="820.5" y2="287.3" stroke="#e879f9" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="793.5" y2="231.2" stroke="#2ee6d6" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="793.5" y2="168.8" stroke="#fb7185" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="820.5" y2="112.7" stroke="#fb923c" stroke-width="1.2" opacity=".55"/>
-<line class="fl" x1="930" y1="200" x2="869.3" y2="73.9" stroke="#facc15" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="986.9" y2="72.1" stroke="#8b7bff" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="1034.0" y2="106.3" stroke="#ff5ec8" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="1063.1" y2="156.7" stroke="#c3f75b" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="1069.2" y2="214.6" stroke="#2ee6a8" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="1051.2" y2="270.0" stroke="#4c8dff" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="1012.3" y2="313.3" stroke="#ffb547" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="959.1" y2="336.9" stroke="#ff7a59" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="900.9" y2="336.9" stroke="#ffe14d" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="847.7" y2="313.3" stroke="#e879f9" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="808.8" y2="270.0" stroke="#2ee6d6" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="790.8" y2="214.6" stroke="#fb7185" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="796.9" y2="156.7" stroke="#fb923c" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="826.0" y2="106.3" stroke="#facc15" stroke-width="1.2" opacity=".55"/>
+<line class="fl" x1="930" y1="200" x2="873.1" y2="72.1" stroke="#c4b5fd" stroke-width="1.2" opacity=".55"/>
 <circle cx="930" cy="200" r="170" fill="none" stroke="#252c63" stroke-dasharray="2 10" class="spin"/>
 <g class="spin"><circle cx="1100" cy="200" r="4" fill="#5ef2ff"/></g>
 <g class="spinr"><circle cx="930" cy="200" r="52" fill="none" stroke="#8b7bff" stroke-width="2" stroke-dasharray="40 24" opacity=".8"/></g>
@@ -56,45 +58,48 @@
 <circle class="pl" style="animation-delay:0.0s" cx="930.0" cy="60.0" r="9" fill="#5ef2ff"/>
 <circle cx="930.0" cy="60.0" r="6" fill="#5ef2ff"/>
 <text x="930.0" y="42.0" text-anchor="middle" class="m" font-size="14" fill="#5ef2ff">np-lab</text>
-<circle class="pl" style="animation-delay:0.5s" cx="990.7" cy="73.9" r="9" fill="#8b7bff"/>
-<circle cx="990.7" cy="73.9" r="6" fill="#8b7bff"/>
-<text x="1006.7" y="78.9" text-anchor="start" class="m" font-size="14" fill="#8b7bff">pcc-lab</text>
-<circle class="pl" style="animation-delay:1.0s" cx="1039.5" cy="112.7" r="9" fill="#ff5ec8"/>
-<circle cx="1039.5" cy="112.7" r="6" fill="#ff5ec8"/>
-<text x="1055.5" y="117.7" text-anchor="start" class="m" font-size="14" fill="#ff5ec8">ecdlp-lab</text>
-<circle class="pl" style="animation-delay:1.5s" cx="1066.5" cy="168.8" r="9" fill="#c3f75b"/>
-<circle cx="1066.5" cy="168.8" r="6" fill="#c3f75b"/>
-<text x="1082.5" y="173.8" text-anchor="start" class="m" font-size="14" fill="#c3f75b">curvecheck</text>
-<circle class="pl" style="animation-delay:2.0s" cx="1066.5" cy="231.2" r="9" fill="#2ee6a8"/>
-<circle cx="1066.5" cy="231.2" r="6" fill="#2ee6a8"/>
-<text x="1082.5" y="236.2" text-anchor="start" class="m" font-size="14" fill="#2ee6a8">hd-wallet-lab</text>
-<circle class="pl" style="animation-delay:2.5s" cx="1039.5" cy="287.3" r="9" fill="#4c8dff"/>
-<circle cx="1039.5" cy="287.3" r="6" fill="#4c8dff"/>
-<text x="1055.5" y="292.3" text-anchor="start" class="m" font-size="14" fill="#4c8dff">watchlab</text>
-<circle class="pl" style="animation-delay:3.0s" cx="990.7" cy="326.1" r="9" fill="#ffb547"/>
-<circle cx="990.7" cy="326.1" r="6" fill="#ffb547"/>
-<text x="1006.7" y="331.1" text-anchor="start" class="m" font-size="14" fill="#ffb547">chainlab</text>
-<circle class="pl" style="animation-delay:3.5s" cx="930.0" cy="340.0" r="9" fill="#ff7a59"/>
-<circle cx="930.0" cy="340.0" r="6" fill="#ff7a59"/>
-<text x="930.0" y="368.0" text-anchor="middle" class="m" font-size="14" fill="#ff7a59">explorerlab</text>
-<circle class="pl" style="animation-delay:4.0s" cx="869.3" cy="326.1" r="9" fill="#ffe14d"/>
-<circle cx="869.3" cy="326.1" r="6" fill="#ffe14d"/>
-<text x="853.3" y="331.1" text-anchor="end" class="m" font-size="14" fill="#ffe14d">walletlab</text>
-<circle class="pl" style="animation-delay:4.5s" cx="820.5" cy="287.3" r="9" fill="#e879f9"/>
-<circle cx="820.5" cy="287.3" r="6" fill="#e879f9"/>
-<text x="804.5" y="292.3" text-anchor="end" class="m" font-size="14" fill="#e879f9">rpc-mesh</text>
-<circle class="pl" style="animation-delay:5.0s" cx="793.5" cy="231.2" r="9" fill="#2ee6d6"/>
-<circle cx="793.5" cy="231.2" r="6" fill="#2ee6d6"/>
-<text x="777.5" y="236.2" text-anchor="end" class="m" font-size="14" fill="#2ee6d6">registry-lab</text>
-<circle class="pl" style="animation-delay:5.5s" cx="793.5" cy="168.8" r="9" fill="#fb7185"/>
-<circle cx="793.5" cy="168.8" r="6" fill="#fb7185"/>
-<text x="777.5" y="173.8" text-anchor="end" class="m" font-size="14" fill="#fb7185">indexer-lab</text>
-<circle class="pl" style="animation-delay:6.0s" cx="820.5" cy="112.7" r="9" fill="#fb923c"/>
-<circle cx="820.5" cy="112.7" r="6" fill="#fb923c"/>
-<text x="804.5" y="117.7" text-anchor="end" class="m" font-size="14" fill="#fb923c">orchestra-lab</text>
-<circle class="pl" style="animation-delay:6.5s" cx="869.3" cy="73.9" r="9" fill="#facc15"/>
-<circle cx="869.3" cy="73.9" r="6" fill="#facc15"/>
-<text x="853.3" y="78.9" text-anchor="end" class="m" font-size="14" fill="#facc15">sec-lab</text>
+<circle class="pl" style="animation-delay:0.5s" cx="986.9" cy="72.1" r="9" fill="#8b7bff"/>
+<circle cx="986.9" cy="72.1" r="6" fill="#8b7bff"/>
+<text x="1002.9" y="77.1" text-anchor="start" class="m" font-size="14" fill="#8b7bff">pcc-lab</text>
+<circle class="pl" style="animation-delay:1.0s" cx="1034.0" cy="106.3" r="9" fill="#ff5ec8"/>
+<circle cx="1034.0" cy="106.3" r="6" fill="#ff5ec8"/>
+<text x="1050.0" y="111.3" text-anchor="start" class="m" font-size="14" fill="#ff5ec8">ecdlp-lab</text>
+<circle class="pl" style="animation-delay:1.5s" cx="1063.1" cy="156.7" r="9" fill="#c3f75b"/>
+<circle cx="1063.1" cy="156.7" r="6" fill="#c3f75b"/>
+<text x="1079.1" y="161.7" text-anchor="start" class="m" font-size="14" fill="#c3f75b">curvecheck</text>
+<circle class="pl" style="animation-delay:2.0s" cx="1069.2" cy="214.6" r="9" fill="#2ee6a8"/>
+<circle cx="1069.2" cy="214.6" r="6" fill="#2ee6a8"/>
+<text x="1085.2" y="219.6" text-anchor="start" class="m" font-size="14" fill="#2ee6a8">hd-wallet-lab</text>
+<circle class="pl" style="animation-delay:2.5s" cx="1051.2" cy="270.0" r="9" fill="#4c8dff"/>
+<circle cx="1051.2" cy="270.0" r="6" fill="#4c8dff"/>
+<text x="1067.2" y="275.0" text-anchor="start" class="m" font-size="14" fill="#4c8dff">watchlab</text>
+<circle class="pl" style="animation-delay:3.0s" cx="1012.3" cy="313.3" r="9" fill="#ffb547"/>
+<circle cx="1012.3" cy="313.3" r="6" fill="#ffb547"/>
+<text x="1028.3" y="318.3" text-anchor="start" class="m" font-size="14" fill="#ffb547">chainlab</text>
+<circle class="pl" style="animation-delay:3.5s" cx="959.1" cy="336.9" r="9" fill="#ff7a59"/>
+<circle cx="959.1" cy="336.9" r="6" fill="#ff7a59"/>
+<text x="975.1" y="341.9" text-anchor="start" class="m" font-size="14" fill="#ff7a59">explorerlab</text>
+<circle class="pl" style="animation-delay:4.0s" cx="900.9" cy="336.9" r="9" fill="#ffe14d"/>
+<circle cx="900.9" cy="336.9" r="6" fill="#ffe14d"/>
+<text x="884.9" y="341.9" text-anchor="end" class="m" font-size="14" fill="#ffe14d">walletlab</text>
+<circle class="pl" style="animation-delay:4.5s" cx="847.7" cy="313.3" r="9" fill="#e879f9"/>
+<circle cx="847.7" cy="313.3" r="6" fill="#e879f9"/>
+<text x="831.7" y="318.3" text-anchor="end" class="m" font-size="14" fill="#e879f9">rpc-mesh</text>
+<circle class="pl" style="animation-delay:5.0s" cx="808.8" cy="270.0" r="9" fill="#2ee6d6"/>
+<circle cx="808.8" cy="270.0" r="6" fill="#2ee6d6"/>
+<text x="792.8" y="275.0" text-anchor="end" class="m" font-size="14" fill="#2ee6d6">registry-lab</text>
+<circle class="pl" style="animation-delay:5.5s" cx="790.8" cy="214.6" r="9" fill="#fb7185"/>
+<circle cx="790.8" cy="214.6" r="6" fill="#fb7185"/>
+<text x="774.8" y="219.6" text-anchor="end" class="m" font-size="14" fill="#fb7185">indexer-lab</text>
+<circle class="pl" style="animation-delay:6.0s" cx="796.9" cy="156.7" r="9" fill="#fb923c"/>
+<circle cx="796.9" cy="156.7" r="6" fill="#fb923c"/>
+<text x="780.9" y="161.7" text-anchor="end" class="m" font-size="14" fill="#fb923c">orchestra-lab</text>
+<circle class="pl" style="animation-delay:6.5s" cx="826.0" cy="106.3" r="9" fill="#facc15"/>
+<circle cx="826.0" cy="106.3" r="6" fill="#facc15"/>
+<text x="810.0" y="111.3" text-anchor="end" class="m" font-size="14" fill="#facc15">sec-lab</text>
+<circle class="pl" style="animation-delay:7.0s" cx="873.1" cy="72.1" r="9" fill="#c4b5fd"/>
+<circle cx="873.1" cy="72.1" r="6" fill="#c4b5fd"/>
+<text x="857.1" y="77.1" text-anchor="end" class="m" font-size="14" fill="#c4b5fd">uol</text>
 <rect class="scan" x="0" y="0" width="1200" height="60" fill="url(#scan)"/>
 <rect x=".5" y=".5" width="1199" height="399" rx="18" fill="none" stroke="#252c63"/>
 </svg>

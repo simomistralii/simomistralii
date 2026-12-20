@@ -190,6 +190,20 @@
         "dudect timing and code-path checks on secrets"
       ],
       "note": "Leaks measured, never ruled out"
+    },
+    {
+      "repo": "uol",
+      "package": "uol",
+      "command": "uol run examples/wallet.fr.uol --nodes nodes.toml",
+      "accent": "#c4b5fd",
+      "motif": "glyphs",
+      "tagline": "One language for keys and chains, in three tongues.",
+      "facts": [
+        "English, French, Arabic: one canonical AST",
+        "read, sign, audit: modes the compiler enforces",
+        "Every address decoded before it is signed"
+      ],
+      "note": "Test networks only"
     }
   ]
 }
