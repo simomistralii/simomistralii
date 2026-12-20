@@ -416,6 +416,24 @@ def motif(kind: str, a: str) -> tuple[str, str]:
             f'<text x="{hub[0]}" y="{hub[1] + 4}" text-anchor="middle" class="m" font-size="10" fill="{a}">3/4</text>'
         )
         return css, body
+    if kind == "registry":
+        # rows of a table, each ticked in turn as its quote is found in a source
+        css = (
+            "@keyframes tick{0%,15%{opacity:0}25%,85%{opacity:1}100%{opacity:0}}.tk{opacity:0;animation:tick 4s linear infinite}"
+            "@keyframes sweep{0%{transform:translateY(0)}100%{transform:translateY(72px)}}.sw{animation:sweep 4s linear infinite}"
+        )
+        body = f'<rect x="10" y="14" width="112" height="88" rx="8" fill="#0b1030" stroke="{a}" stroke-width="2"/>'
+        for i in range(4):
+            y = 30 + i * 18
+            body += (
+                f'<rect x="20" y="{y - 5}" width="{44 - (i % 2) * 10}" height="5" rx="2" fill="{a}" fill-opacity=".55"/>'
+                f'<rect x="70" y="{y - 5}" width="26" height="5" rx="2" fill="{a}" fill-opacity=".3"/>'
+                f'<path class="tk" style="animation-delay:{i}s" d="M102 {y - 4} l4 4 l8 -9" fill="none" '
+                f'stroke="{a}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'
+            )
+        body += f'<rect class="sw" x="14" y="20" width="104" height="2" fill="{a}" opacity=".5"/>'
+        body += f'<text x="66" y="126" text-anchor="middle" class="m" font-size="10" fill="{DIM}">cited, then checked</text>'
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -553,6 +571,11 @@ def labmap(labs: list[dict]) -> str:
     parts.append(f'<path d="M861 438 L858 448 L868 446" fill="none" stroke="{a}" stroke-width="2"/>')
     parts.append(f'<text x="850" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">pulled out of chainlab</text>')
 
+    # registry-lab is the one table of chain facts the chain labs read from
+    a = by["registry-lab"]["accent"]
+    box("registry-lab", 60, 450, "one cited table of chains", 2.8)
+    parts.append(f'<text x="60" y="438" class="m" font-size="12" fill="{a}">what rpc-mesh checks against</text>')
+
     # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
@@ -561,9 +584,9 @@ def labmap(labs: list[dict]) -> str:
     parts.append(
         f'<text x="600" y="556" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
         f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses "
-        "ecdlp-lab's cost model, explorerlab is built on chainlab, and rpc-mesh comes out of it.</text>"
+        "ecdlp-lab's cost model, explorerlab is built on chainlab, rpc-mesh comes out of it, registry-lab holds the facts.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
