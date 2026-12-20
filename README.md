@@ -4,15 +4,13 @@
 
 </div>
 
-**np-lab** is the one to open: a tested Python lab for NP-hard problems (SAT, TSP, subset sum, knapsack, graph problems), with several solvers per problem, reductions between them, and benchmarks that show where brute force gives out.
+Seven open-source Python labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
 
-```
-pip install np-hard-lab
-```
+- **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small, independent checker re-checks.
+- **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
+- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, and [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself.
 
-[github.com/simomistralii/np-lab](https://github.com/simomistralii/np-lab)
-
-It does not solve P vs NP. It shows why the problem is hard, with code you can run.
+All seven are MIT licensed and run on Python 3.10 or newer.
 
 <img src="assets/divider.svg" alt="" width="100%">
 
