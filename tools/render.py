@@ -72,6 +72,16 @@ def background(width: int, height: int, gid: str = "bg") -> tuple[str, str]:
     return defs, body
 
 
+def count_word(n: int) -> str:
+    words = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    return words[n] if n < len(words) else str(n)
+
+
+def command(lab: dict) -> str:
+    """The one line a reader types to try the lab."""
+    return lab.get("command") or f"pip install {lab['package']}"
+
+
 def text_width(chars: int, size: float, mono: bool = True) -> float:
     """Rough advance width, used only to place cursors and pills."""
     return chars * size * (0.61 if mono else 0.55)
@@ -133,7 +143,7 @@ def hero(labs: list[dict]) -> str:
         col = ("#ff5f57", "#febc2e", "#28c840")[i]
         parts.append(f'<circle cx="{cx}" cy="301" r="5" fill="{col}" opacity=".8"/>')
     for i, lab in enumerate(labs):
-        cmd = f"pip install {lab['package']}"
+        cmd = command(lab)
         x0 = 156
         end = x0 + text_width(len(cmd) + 2, 18)
         # line i shows for seconds [3i, 3i + 3) of each cycle; the first line
@@ -148,7 +158,7 @@ def hero(labs: list[dict]) -> str:
 
     # chips
     x = 70
-    for label in ("6 labs", "on PyPI", "Python 3.10+", "MIT licensed"):
+    for label in (f"{n} labs", "Python 3.10+", "MIT licensed", "open source"):
         wpx = text_width(len(label), 13) + 26
         parts.append(
             f'<rect x="{x}" y="346" width="{wpx:.0f}" height="28" rx="14" fill="#0e1440" stroke="{LINE}"/>'
@@ -159,7 +169,7 @@ def hero(labs: list[dict]) -> str:
     # constellation
     cx, cy, r = 930, 200, 140
     pts = [
-        (cx + r * math.cos(math.radians(-90 + 60 * i)), cy + r * math.sin(math.radians(-90 + 60 * i)))
+        (cx + r * math.cos(math.radians(-90 + 360 * i / n)), cy + r * math.sin(math.radians(-90 + 360 * i / n)))
         for i in range(n)
     ]
     ring = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
@@ -320,6 +330,23 @@ def motif(kind: str, a: str) -> tuple[str, str]:
         body += f'<text x="66" y="104" text-anchor="middle" class="m" font-size="11" fill="{a}">127.0.0.1</text>'
         body += f'<text x="66" y="36" text-anchor="middle" class="m" font-size="10" fill="{DIM}">height +1</text>'
         return css, body
+    if kind == "verdict":
+        # a pass/fail grid filling in, like the report's criteria table
+        fails = {(0, 3), (1, 1), (2, 3), (3, 2)}
+        css = (
+            "@keyframes cell{0%{opacity:.12}10%,85%{opacity:1}100%{opacity:.12}}"
+            ".cl{animation:cell 6s infinite}"
+        )
+        body = ""
+        for r in range(4):
+            for c in range(4):
+                fill = PINK if (r, c) in fails else a
+                body += (
+                    f'<rect class="cl" style="animation-delay:{(r * 4 + c) * 0.18:.2f}s" x="{14 + c * 28}" y="{8 + r * 24}" '
+                    f'width="22" height="18" rx="3" fill="{fill}" fill-opacity=".85"/>'
+                )
+        body += f'<text x="66" y="118" text-anchor="middle" class="m" font-size="11" fill="{a}">seed → b ?</text>'
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -353,7 +380,7 @@ def card(lab: dict, index: int) -> str:
         y = 182 + i * 28
         parts.append(f'<path d="M34 {y - 10}l8 5-8 5z" fill="{a}"/>')
         parts.append(f'<text x="52" y="{y}" class="s" font-size="15" fill="{INK}">{t(fact)}</text>')
-    cmd = f"pip install {lab['package']}"
+    cmd = command(lab)
     end = 32 + text_width(len(cmd) + 2, 14)
     parts.append(f'<text x="32" y="270" class="m" font-size="14" fill="{DIM}"><tspan fill="{a}">$</tspan> {t(cmd)}</text>')
     parts.append(f'<rect class="cur" x="{end + 3:.0f}" y="258" width="8" height="15" fill="{a}"/>')
@@ -394,19 +421,23 @@ def labmap(labs: list[dict]) -> str:
             f'<text x="{x + 18}" y="{y + 56}" class="s" font-size="13.5" fill="{SOFT}">{t(caption)}</text>'
         )
 
-    parts.append(f'<text x="60" y="134" class="m" font-size="12" letter-spacing="2" fill="{DIM}">01 / HARDNESS AND PROOF</text>')
+    parts.append(f'<text x="60" y="134" class="m" font-size="12" letter-spacing="2" fill="{DIM}">01 / HARDNESS, PROOF AND AUDIT</text>')
     box("np-lab", 60, 150, "why some problems explode", 0)
+    box("curvecheck", 487, 150, "curve safety, working shown", 0.3)
     box("pcc-lab", 915, 150, "proofs a checker re-checks", 0.6)
 
-    # the exponential wall between the two top boxes
+    # the exponential wall between np-lab and curvecheck
     pts = []
     for k in range(41):
         n = k / 40
-        pts.append((330 + n * 540, 222 - (2 ** (n * 7) - 1) / 127 * 70))
+        pts.append((302 + n * 168, 222 - (2 ** (n * 7) - 1) / 127 * 66))
     d = "M" + " L".join(f"{x:.1f} {y:.1f}" for x, y in pts)
-    parts.append(f'<line x1="330" y1="222" x2="870" y2="222" stroke="{LINE}"/>')
+    parts.append(f'<line x1="302" y1="222" x2="470" y2="222" stroke="{LINE}"/>')
     parts.append(f'<path class="wall" pathLength="100" d="{d}" fill="none" stroke="url(#exp)" stroke-width="2.5"/>')
-    parts.append(f'<text x="340" y="206" class="m" font-size="12" fill="{DIM}">2^n: the exponential wall</text>')
+    parts.append(f'<text x="306" y="206" class="m" font-size="12" fill="{DIM}">2^n</text>')
+    # between curvecheck and pcc-lab: both publish their working
+    parts.append(f'<line class="go" x1="716" y1="188" x2="907" y2="188" stroke="{by["pcc-lab"]["accent"]}" stroke-width="2"/>')
+    parts.append(f'<text x="811" y="178" text-anchor="middle" class="m" font-size="12" fill="{DIM}">show the working</text>')
 
     parts.append(f'<text x="60" y="314" class="m" font-size="12" letter-spacing="2" fill="{DIM}">02 / KEYS AND CHAINS</text>')
     chain = [
@@ -429,14 +460,19 @@ def labmap(labs: list[dict]) -> str:
     for x, repo, label in ((262, "ecdlp-lab", "ECDLP is a hard problem too"), (1027, "chainlab", "check, don't trust")):
         a = by[repo]["accent"]
         parts.append(f'<line class="go" x1="{x}" y1="230" x2="{x}" y2="322" stroke="{a}" stroke-width="2"/>')
-        anchor, tx = ("start", x + 12) if x < 600 else ("end", x - 12)
+        anchor, tx = "end", x - 12
         parts.append(f'<text x="{tx}" y="282" text-anchor="{anchor}" class="m" font-size="12" fill="{a}">{t(label)}</text>')
+
+    # curvecheck adapts ecdlp-lab's attack-cost model: the one link that is code
+    a = by["curvecheck"]["accent"]
+    parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<text x="436" y="292" class="m" font-size="12" fill="{a}">shares ecdlp-lab\'s attack-cost model</text>')
 
     parts.append(
         f'<text x="600" y="446" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
-        "Six separate repositories. The lines are ideas they share, not code they import.</text>"
+        f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses ecdlp-lab's cost model.</text>"
     )
-    return svg(w, h, "Map of the six labs: np-lab and pcc-lab on hardness and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
