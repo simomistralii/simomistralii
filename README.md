@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/hero.svg" alt="simomistralii: small, tested Python labs for hard problems" width="100%">
+<img src="assets/hero.svg" alt="simomistralii: small, tested labs for hard problems" width="100%">
 
 </div>
 
-Open-source Python labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
+Open-source labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
 
 - **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
 - **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
-- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, and [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else.
+- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else, and [walletlab](https://github.com/simomistralii/walletlab) is a browser wallet that signs on your device and talks only to the nodes you configure.
 
-All of them are MIT licensed and run on Python 3.10 or newer.
+All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walletlab is TypeScript and runs in the browser.
 
 <img src="assets/divider.svg" alt="" width="100%">
 
@@ -25,6 +25,7 @@ All of them are MIT licensed and run on Python 3.10 or newer.
   <a href="https://github.com/simomistralii/watchlab"><img src="assets/card-watchlab.svg" width="49%" alt="watchlab: public addresses in, balances out"></a>
   <a href="https://github.com/simomistralii/chainlab"><img src="assets/card-chainlab.svg" width="49%" alt="chainlab: a multi-chain platform on nodes you run"></a>
   <a href="https://github.com/simomistralii/explorerlab"><img src="assets/card-explorerlab.svg" width="49%" alt="explorerlab: a block explorer that reads only your nodes"></a>
+  <a href="https://github.com/simomistralii/walletlab"><img src="assets/card-walletlab.svg" width="49%" alt="walletlab: a wallet that talks only to your nodes"></a>
 </p>
 
 | Lab | What it is | Install |
@@ -37,12 +38,13 @@ All of them are MIT licensed and run on Python 3.10 or newer.
 | [watchlab](https://github.com/simomistralii/watchlab) | Read-only balances for public addresses, with key material refused | `pip install watchlab` |
 | [chainlab](https://github.com/simomistralii/chainlab) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` |
 | [explorerlab](https://github.com/simomistralii/explorerlab) | A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) |
+| [walletlab](https://github.com/simomistralii/walletlab) | A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure | `npm install && npm run dev` (from a clone) |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
 <div align="center">
 
-<img src="assets/map.svg" alt="How the eight labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab" width="100%">
+<img src="assets/map.svg" alt="How the nine labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab" width="100%">
 
 <img src="assets/footer.svg" alt="tested code, measured numbers, stated limits" width="100%">
 
