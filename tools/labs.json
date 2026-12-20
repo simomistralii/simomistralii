@@ -120,6 +120,20 @@
         "Only the nodes you configure, held by a guard"
       ],
       "note": "Unaudited, testnet-first"
+    },
+    {
+      "repo": "rpc-mesh",
+      "package": "rpc-mesh",
+      "command": "rpc-mesh status -c mesh.json",
+      "accent": "#e879f9",
+      "motif": "mesh",
+      "tagline": "Many nodes you run, used as one.",
+      "facts": [
+        "Fallback, rotation and a circuit breaker per node",
+        "Wrong-chain and lagging nodes caught before use",
+        "Quorum: a majority, pinned to one block"
+      ],
+      "note": "Hosted RPC refused in code"
     }
   ]
 }

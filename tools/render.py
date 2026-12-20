@@ -389,6 +389,33 @@ def motif(kind: str, a: str) -> tuple[str, str]:
             f'<text x="66" y="118" text-anchor="middle" class="m" font-size="10" fill="{DIM}">signed here</text>'
         )
         return css, body
+    if kind == "mesh":
+        # five nodes around one hub: four feed it, one on the wrong chain is cut off
+        hub = (62, 64)
+        nodes = [(62, 14), (112, 46), (100, 108), (24, 108), (12, 46)]
+        css = (
+            "@keyframes feed{to{stroke-dashoffset:-24}}.fd{stroke-dasharray:3 5;animation:feed 1.2s linear infinite}"
+            "@keyframes cut{0%,100%{opacity:1}50%{opacity:.2}}.cut{animation:cut 1.4s steps(2) infinite}"
+            "@keyframes beat{0%,100%{opacity:.5}50%{opacity:1}}.hb{animation:beat 2.4s ease-in-out infinite}"
+        )
+        body = ""
+        for i, (x, y) in enumerate(nodes):
+            if i == 3:
+                body += (
+                    f'<line x1="{x}" y1="{y}" x2="{(x + hub[0]) / 2:.0f}" y2="{(y + hub[1]) / 2:.0f}" stroke="{DIM}" stroke-width="1.5" stroke-dasharray="2 4"/>'
+                    f'<circle cx="{x}" cy="{y}" r="8" fill="#0b1030" stroke="{DIM}" stroke-width="2"/>'
+                    f'<path class="cut" d="M{x - 4} {y - 4}l8 8M{x + 4} {y - 4}l-8 8" stroke="{DIM}" stroke-width="2"/>'
+                )
+                continue
+            body += (
+                f'<line class="fd" style="animation-delay:{i * 0.2:.1f}s" x1="{x}" y1="{y}" x2="{hub[0]}" y2="{hub[1]}" stroke="{a}" stroke-width="2"/>'
+                f'<circle cx="{x}" cy="{y}" r="8" fill="#0b1030" stroke="{a}" stroke-width="2"/><circle cx="{x}" cy="{y}" r="3" fill="{a}"/>'
+            )
+        body += (
+            f'<circle class="hb" cx="{hub[0]}" cy="{hub[1]}" r="17" fill="#0b1030" stroke="{a}" stroke-width="2.5"/>'
+            f'<text x="{hub[0]}" y="{hub[1] + 4}" text-anchor="middle" class="m" font-size="10" fill="{a}">3/4</text>'
+        )
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -519,6 +546,13 @@ def labmap(labs: list[dict]) -> str:
     parts.append(f'<path d="M451 436 L457 444 L463 436" fill="none" stroke="{a}" stroke-width="2"/>')
     parts.append(f'<text x="445" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">same paths, now signing</text>')
 
+    # rpc-mesh is chainlab's fallback and quorum layer, pulled out as its own repo
+    a = by["rpc-mesh"]["accent"]
+    box("rpc-mesh", 630, 450, "many nodes, one answer", 2.4)
+    parts.append(f'<line class="go" x1="915" y1="396" x2="861" y2="446" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<path d="M861 438 L858 448 L868 446" fill="none" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<text x="850" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">pulled out of chainlab</text>')
+
     # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
@@ -527,9 +561,9 @@ def labmap(labs: list[dict]) -> str:
     parts.append(
         f'<text x="600" y="556" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
         f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses "
-        "ecdlp-lab's cost model, and explorerlab is built on chainlab.</text>"
+        "ecdlp-lab's cost model, explorerlab is built on chainlab, and rpc-mesh comes out of it.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
