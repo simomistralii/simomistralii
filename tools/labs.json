@@ -157,8 +157,8 @@
       "motif": "index",
       "tagline": "Full address history from nodes you run.",
       "facts": [
-        "Every block checked against its own hashes",
-        "Native, internal and token transfers by address",
+        "EVM, Bitcoin, Litecoin, Dogecoin, Solana",
+        "Every block checked before it is stored",
         "Reorgs rolled back, lying nodes outvoted"
       ],
       "note": "No explorer, no hosted API"
