@@ -6,11 +6,11 @@
       "package": "np-hard-lab",
       "accent": "#5ef2ff",
       "motif": "tour",
-      "tagline": "Where brute force hits the exponential wall.",
+      "tagline": "A workbench for attacking P vs NP.",
       "facts": [
-        "10 NP-hard problems, an exact solver for each one",
-        "Reductions between them, heuristics where they fit",
-        "Benchmarked against MiniSat, Glucose and CP-SAT"
+        "Hard instances with known answers, and a claim checker",
+        "Exact circuit complexity, checked resolution proofs",
+        "P and NP in Lean 4, 10 NP-hard problems solved"
       ],
       "note": "P vs NP: still open"
     },
