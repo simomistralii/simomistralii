@@ -505,6 +505,27 @@ def motif(kind: str, a: str) -> tuple[str, str]:
         )
         body += f'<text x="66" y="126" text-anchor="middle" class="m" font-size="10" fill="{DIM}">fuzzed, then timed</text>'
         return css, body
+    if kind == "glyphs":
+        # the same word in three human languages takes turns, and all three land on one tree
+        css = (
+            "@keyframes say{0%,4%{opacity:0}9%,28%{opacity:1}33%,100%{opacity:0}}"
+            ".say{opacity:0;animation:say 4.5s infinite}"
+            "@keyframes down{to{stroke-dashoffset:-24}}.down{stroke-dasharray:3 9;animation:down 1.2s linear infinite}"
+            "@keyframes node{0%,100%{fill-opacity:.35}50%{fill-opacity:1}}.node{animation:node 1.5s ease-in-out infinite}"
+        )
+        body = f'<rect x="14" y="8" width="104" height="30" rx="8" fill="#0b1030" stroke="{a}" stroke-width="2"/>'
+        for i, word in enumerate(("sign", "signer", "\u0648\u0642\u0651\u0639")):
+            body += (
+                f'<text class="say s" style="animation-delay:{i * 1.5:.1f}s" x="66" y="29" text-anchor="middle" '
+                f'font-size="15" fill="{a}">{word}</text>'
+            )
+        body += f'<path class="down" d="M66 38 V60" fill="none" stroke="{a}" stroke-width="2"/>'
+        body += f'<circle class="node" cx="66" cy="66" r="7" fill="{a}"/>'
+        for i, x in enumerate((34, 66, 98)):
+            body += f'<path d="M66 73 L{x} 92" fill="none" stroke="{a}" stroke-width="1.5" stroke-opacity=".7"/>'
+            body += f'<circle class="node" style="animation-delay:{0.25 * (i + 1):.2f}s" cx="{x}" cy="97" r="5" fill="{a}"/>'
+        body += f'<text x="66" y="126" text-anchor="middle" class="m" font-size="10" fill="{DIM}">three languages, one AST</text>'
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -666,6 +687,11 @@ def labmap(labs: list[dict]) -> str:
     box("sec-lab", 60, 580, "fuzzes and times the others", 4.0)
     parts.append(f'<text x="60" y="568" class="m" font-size="12" fill="{a}">fuzzes and times the labs above</text>')
 
+    # UOL is the language the labs are spoken in: one source, three human surfaces
+    a = by["uol"]["accent"]
+    box("uol", 345, 580, "one language over the labs", 4.4)
+    parts.append(f'<text x="345" y="568" class="m" font-size="12" fill="{a}">speaks to them in EN, FR, AR</text>')
+
     # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
@@ -678,7 +704,7 @@ def labmap(labs: list[dict]) -> str:
         f'<text x="600" y="698" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
         "rpc-mesh comes out of it, registry-lab holds the facts, orchestra-lab starts them together, and sec-lab attacks them all.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts; indexer-lab, address history read through rpc-mesh and checked against block hashes; orchestra-lab, the nodes, rpc-mesh and indexer-lab started with one command and checked end to end; sec-lab, fuzzing and timing checks run against the other labs", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts; indexer-lab, address history read through rpc-mesh and checked against block hashes; orchestra-lab, the nodes, rpc-mesh and indexer-lab started with one command and checked end to end; sec-lab, fuzzing and timing checks run against the other labs; UOL, one language over the labs, written in English, French or Arabic", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
