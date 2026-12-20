@@ -6,7 +6,7 @@
 
 Open-source labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
 
-- **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
+- **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) is a workbench for attacking P vs NP, with hard instances whose answers are known, a claim checker that breaks a candidate algorithm and says where, exact circuit complexity, checked resolution proofs and the statement itself in Lean 4, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
 - **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
 - **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else, [walletlab](https://github.com/simomistralii/walletlab) is a browser wallet that signs on your device and talks only to the nodes you configure, [rpc-mesh](https://github.com/simomistralii/rpc-mesh) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum, [registry-lab](https://github.com/simomistralii/registry-lab) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs they can share, with a pinned source quoted for every fact, and [indexer-lab](https://github.com/simomistralii/indexer-lab) builds each address's history on EVM chains, Bitcoin, Litecoin, Dogecoin and Solana from your own nodes, checking every block (hashes, proof of work, signatures) before it stores it, and [orchestra-lab](https://github.com/simomistralii/orchestra-lab) starts Bitcoin Core, geth, a Solana validator, rpc-mesh and indexer-lab with one command, on Docker Compose or Kubernetes, then sends transactions on every chain and checks that the nodes, the mesh and the index all agree.
 
@@ -19,7 +19,7 @@ All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walle
 ## The labs
 
 <p align="center">
-  <a href="https://github.com/simomistralii/np-lab"><img src="assets/card-np-lab.svg" width="49%" alt="np-lab: where brute force hits the exponential wall"></a>
+  <a href="https://github.com/simomistralii/np-lab"><img src="assets/card-np-lab.svg" width="49%" alt="np-lab: a workbench for attacking P vs NP"></a>
   <a href="https://github.com/simomistralii/pcc-lab"><img src="assets/card-pcc-lab.svg" width="49%" alt="pcc-lab: proof-carrying code in miniature"></a>
   <a href="https://github.com/simomistralii/ecdlp-lab"><img src="assets/card-ecdlp-lab.svg" width="49%" alt="ecdlp-lab: Q = k·P, easy one way, 2^128 the other"></a>
   <a href="https://github.com/simomistralii/curvecheck"><img src="assets/card-curvecheck.svg" width="49%" alt="curvecheck: curve forensics, with the working shown"></a>
@@ -36,7 +36,7 @@ All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walle
 
 | Lab | What it is | Install |
 | --- | --- | --- |
-| [np-lab](https://github.com/simomistralii/np-lab) | Ten NP-hard problems, solvers, reductions and benchmarks | `pip install np-hard-lab` |
+| [np-lab](https://github.com/simomistralii/np-lab) | A P vs NP research bench (hard instance families, a claim checker for candidate algorithms, exact circuit complexity, checked resolution proofs, the barriers as a checklist, P and NP in Lean 4) on top of solvers, reductions and benchmarks for ten NP-hard problems | `pip install np-hard-lab` |
 | [pcc-lab](https://github.com/simomistralii/pcc-lab) | A tiny language whose verifier writes certificates a small checker re-checks | `pip install pcc-lab` |
 | [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) | Elliptic curve scalar multiplication, and the measured cost of reversing it | `pip install ecdlp-lab` |
 | [curvecheck](https://github.com/simomistralii/curvecheck) | Curve forensics for six curves: seeds re-derived, SafeCurves criteria, a verdict per curve | `python -m curvecheck report` (from a clone) |
