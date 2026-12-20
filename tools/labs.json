@@ -134,6 +134,20 @@
         "Quorum: a majority, pinned to one block"
       ],
       "note": "Hosted RPC refused in code"
+    },
+    {
+      "accent": "#2ee6d6",
+      "command": "registry-lab show polygon",
+      "facts": [
+        "22 chains, USDC and USDT, the ERC ABIs, in one table",
+        "Each fact quotes a file pinned at a commit",
+        "Public nodes asked weekly which chain they serve"
+      ],
+      "motif": "registry",
+      "note": "Offline, no dependencies",
+      "package": "registry-lab",
+      "repo": "registry-lab",
+      "tagline": "One table of chains, with a source for every fact."
     }
   ]
 }
