@@ -8,7 +8,7 @@ Open-source Python labs, each built around one hard question: what makes a probl
 
 - **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
 - **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
-- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, and [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself.
+- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, and [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else.
 
 All of them are MIT licensed and run on Python 3.10 or newer.
 
@@ -24,6 +24,7 @@ All of them are MIT licensed and run on Python 3.10 or newer.
   <a href="https://github.com/simomistralii/hd-wallet-lab"><img src="assets/card-hd-wallet-lab.svg" width="49%" alt="hd-wallet-lab: one BIP-39 phrase, two curves, six addresses"></a>
   <a href="https://github.com/simomistralii/watchlab"><img src="assets/card-watchlab.svg" width="49%" alt="watchlab: public addresses in, balances out"></a>
   <a href="https://github.com/simomistralii/chainlab"><img src="assets/card-chainlab.svg" width="49%" alt="chainlab: a multi-chain platform on nodes you run"></a>
+  <a href="https://github.com/simomistralii/explorerlab"><img src="assets/card-explorerlab.svg" width="49%" alt="explorerlab: a block explorer that reads only your nodes"></a>
 </p>
 
 | Lab | What it is | Install |
@@ -35,12 +36,13 @@ All of them are MIT licensed and run on Python 3.10 or newer.
 | [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) | BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors | `pip install hd-wallet-lab` |
 | [watchlab](https://github.com/simomistralii/watchlab) | Read-only balances for public addresses, with key material refused | `pip install watchlab` |
 | [chainlab](https://github.com/simomistralii/chainlab) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` |
+| [explorerlab](https://github.com/simomistralii/explorerlab) | A block explorer for five chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
 <div align="center">
 
-<img src="assets/map.svg" alt="How the seven labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node" width="100%">
+<img src="assets/map.svg" alt="How the eight labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab" width="100%">
 
 <img src="assets/footer.svg" alt="tested code, measured numbers, stated limits" width="100%">
 

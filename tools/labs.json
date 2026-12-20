@@ -92,6 +92,20 @@
         "Indexer, analysis, API and a local dashboard"
       ],
       "note": "No telemetry, no paid services"
+    },
+    {
+      "repo": "explorerlab",
+      "package": "explorerlab",
+      "command": "explorerlab serve",
+      "accent": "#ff7a59",
+      "motif": "explorer",
+      "tagline": "A block explorer that reads only your nodes.",
+      "facts": [
+        "Bitcoin, Ethereum, BNB Chain, Polygon and Solana",
+        "Explorer APIs and hosted RPC refused in code",
+        "Quorum mode: your nodes' answers, side by side"
+      ],
+      "note": "Read-only, no keys"
     }
   ]
 }

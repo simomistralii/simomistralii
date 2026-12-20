@@ -347,6 +347,31 @@ def motif(kind: str, a: str) -> tuple[str, str]:
                 )
         body += f'<text x="66" y="118" text-anchor="middle" class="m" font-size="11" fill="{a}">seed → b ?</text>'
         return css, body
+    if kind == "explorer":
+        # a lens sweeping a chain of blocks, read from two nodes that agree
+        css = (
+            "@keyframes lens{0%,100%{transform:translateX(0)}50%{transform:translateX(84px)}}"
+            ".ls{animation:lens 5s ease-in-out infinite}"
+            "@keyframes agree{0%,40%{opacity:.25}55%,90%{opacity:1}100%{opacity:.25}}.ag{animation:agree 5s infinite}"
+        )
+        body = ""
+        for k in range(3):
+            x = 6 + k * 42
+            if k:
+                body += f'<line x1="{x - 6}" y1="46" x2="{x}" y2="46" stroke="{a}" stroke-width="2" stroke-opacity=".6"/>'
+            body += (
+                f'<rect x="{x}" y="34" width="36" height="24" rx="4" fill="#0b1030" stroke="{a}" stroke-width="2"/>'
+                f'<rect x="{x + 7}" y="41" width="16" height="3" fill="{a}"/><rect x="{x + 7}" y="48" width="10" height="3" fill="{a}"/>'
+            )
+        body += (
+            f'<g class="ls"><circle cx="24" cy="46" r="17" fill="{a}" fill-opacity=".08" stroke="{a}" stroke-width="2.5"/>'
+            f'<line x1="36" y1="58" x2="46" y2="68" stroke="{a}" stroke-width="4" stroke-linecap="round"/></g>'
+        )
+        for x in (36, 96):
+            body += f'<circle cx="{x}" cy="100" r="7" fill="#0b1030" stroke="{a}" stroke-width="2"/><circle cx="{x}" cy="100" r="2.5" fill="{a}"/>'
+        body += f'<text class="ag m" x="66" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="{a}">=</text>'
+        body += f'<text x="66" y="128" text-anchor="middle" class="m" font-size="10" fill="{DIM}">your nodes</text>'
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -393,7 +418,7 @@ def card(lab: dict, index: int) -> str:
 
 
 def labmap(labs: list[dict]) -> str:
-    w, h = 1200, 470
+    w, h = 1200, 575
     by = {lab["repo"]: lab for lab in labs}
     bg_defs, bg = background(w, h)
     css = (
@@ -463,16 +488,24 @@ def labmap(labs: list[dict]) -> str:
         anchor, tx = "end", x - 12
         parts.append(f'<text x="{tx}" y="282" text-anchor="{anchor}" class="m" font-size="12" fill="{a}">{t(label)}</text>')
 
-    # curvecheck adapts ecdlp-lab's attack-cost model: the one link that is code
+    # explorerlab is built on chainlab: its adapters, endpoint policy and server
+    a = by["explorerlab"]["accent"]
+    box("explorerlab", 915, 450, "an explorer on those nodes", 1.6)
+    parts.append(f'<line class="go" x1="1027" y1="410" x2="1027" y2="442" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<path d="M1021 436 L1027 444 L1033 436" fill="none" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<text x="1015" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">built on chainlab</text>')
+
+    # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
     parts.append(f'<text x="436" y="292" class="m" font-size="12" fill="{a}">shares ecdlp-lab\'s attack-cost model</text>')
 
     parts.append(
-        f'<text x="600" y="446" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
-        f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses ecdlp-lab's cost model.</text>"
+        f'<text x="600" y="556" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
+        f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses "
+        "ecdlp-lab's cost model, and explorerlab is built on chainlab.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
