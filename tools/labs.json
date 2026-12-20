@@ -162,6 +162,20 @@
         "Reorgs rolled back, lying nodes outvoted"
       ],
       "note": "No explorer, no hosted API"
+    },
+    {
+      "repo": "orchestra-lab",
+      "package": "orchestra-lab",
+      "command": "./orchestra demo",
+      "accent": "#fb923c",
+      "motif": "stack",
+      "tagline": "Every node and every lab, with one command.",
+      "facts": [
+        "Bitcoin Core, geth and Agave behind rpc-mesh",
+        "indexer-lab indexing geth, on Compose or Kubernetes",
+        "A demo sends transactions and makes 12 checks"
+      ],
+      "note": "Pinned official images, no route out"
     }
   ]
 }
