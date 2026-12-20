@@ -12,6 +12,8 @@ Open-source labs, each built around one hard question: what makes a problem hard
 
 All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walletlab is TypeScript and runs in the browser.
 
+**Read them all in one place: [simomistralii.github.io/docs-site](https://simomistralii.github.io/docs-site/).** Every lab's README and docs, copied from its repository at a pinned commit, with a map of how the labs fit together and a getting-started path.
+
 <img src="assets/divider.svg" alt="" width="100%">
 
 ## The labs
