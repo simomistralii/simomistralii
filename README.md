@@ -4,13 +4,13 @@
 
 </div>
 
-Seven open-source Python labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
+Open-source Python labs, each built around one hard question: what makes a problem hard, what a proof can guarantee, and what it takes to trust a key, a curve or a chain. Each one is tested, and each one says what it does not do.
 
 - **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
 - **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
 - **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, and [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself.
 
-All seven are MIT licensed and run on Python 3.10 or newer.
+All of them are MIT licensed and run on Python 3.10 or newer.
 
 <img src="assets/divider.svg" alt="" width="100%">
 

@@ -72,6 +72,11 @@ def background(width: int, height: int, gid: str = "bg") -> tuple[str, str]:
     return defs, body
 
 
+def count_word(n: int) -> str:
+    words = "Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve".split()
+    return words[n] if n < len(words) else str(n)
+
+
 def command(lab: dict) -> str:
     """The one line a reader types to try the lab."""
     return lab.get("command") or f"pip install {lab['package']}"
@@ -465,9 +470,9 @@ def labmap(labs: list[dict]) -> str:
 
     parts.append(
         f'<text x="600" y="446" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
-        "Seven separate repositories. Most lines are shared ideas; curvecheck reuses ecdlp-lab's cost model.</text>"
+        f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses ecdlp-lab's cost model.</text>"
     )
-    return svg(w, h, "Map of the seven labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
