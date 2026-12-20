@@ -176,6 +176,20 @@
         "A demo sends transactions and makes 12 checks"
       ],
       "note": "Pinned official images, no route out"
+    },
+    {
+      "repo": "sec-lab",
+      "package": "sec-lab",
+      "command": "sec-lab fuzz --lab indexer-lab",
+      "accent": "#facc15",
+      "motif": "probe",
+      "tagline": "Every lab, attacked from outside.",
+      "facts": [
+        "Coverage-guided fuzzing: 36 targets in 9 labs",
+        "Labs held to each other on the same formats",
+        "dudect timing and code-path checks on secrets"
+      ],
+      "note": "Leaks measured, never ruled out"
     }
   ]
 }
