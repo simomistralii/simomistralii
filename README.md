@@ -36,7 +36,7 @@ All of them are MIT licensed and run on Python 3.10 or newer.
 | [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) | BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors | `pip install hd-wallet-lab` |
 | [watchlab](https://github.com/simomistralii/watchlab) | Read-only balances for public addresses, with key material refused | `pip install watchlab` |
 | [chainlab](https://github.com/simomistralii/chainlab) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` |
-| [explorerlab](https://github.com/simomistralii/explorerlab) | A block explorer for five chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) |
+| [explorerlab](https://github.com/simomistralii/explorerlab) | A block explorer for eleven chains, built on chainlab, that reads only the nodes you configure | `explorerlab serve` (from a clone) |
 
 <img src="assets/divider.svg" alt="" width="100%">
 

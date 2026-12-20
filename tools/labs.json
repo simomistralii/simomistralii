@@ -101,7 +101,7 @@
       "motif": "explorer",
       "tagline": "A block explorer that reads only your nodes.",
       "facts": [
-        "Bitcoin, Ethereum, BNB Chain, Polygon and Solana",
+        "11 chains, from Bitcoin and Dogecoin to Base and Solana",
         "Explorer APIs and hosted RPC refused in code",
         "Quorum mode: your nodes' answers, side by side"
       ],
