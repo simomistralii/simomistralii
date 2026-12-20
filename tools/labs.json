@@ -32,13 +32,27 @@
       "package": "ecdlp-lab",
       "accent": "#ff5ec8",
       "motif": "curve",
-      "tagline": "Q = k\u00b7P: easy one way, 2^128 the other.",
+      "tagline": "Q = k·P: easy one way, 2^128 the other.",
       "facts": [
         "Scalar multiplication five ways, GLV included",
         "BSGS, Pollard rho, kangaroo, Pohlig-Hellman, MOV",
         "Attacks measured on toy curves, no real keys broken"
       ],
       "note": "secp256k1 and P-256"
+    },
+    {
+      "repo": "curvecheck",
+      "package": "curvecheck",
+      "command": "python -m curvecheck report",
+      "accent": "#c3f75b",
+      "motif": "verdict",
+      "tagline": "Curve forensics, with the working shown.",
+      "facts": [
+        "Re-derives NIST curve constants from their seeds",
+        "SafeCurves criteria on six curves, P-521 included",
+        "Tests the P-521 backdoor claim, statement by statement"
+      ],
+      "note": "Breaks nothing, proves nothing safe"
     },
     {
       "repo": "hd-wallet-lab",

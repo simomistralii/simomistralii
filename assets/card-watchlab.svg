@@ -6,7 +6,7 @@
 <rect width="600" height="300" rx="18" fill="url(#glow)"/>
 <rect x="1" y="1" width="598" height="298" rx="17" fill="none" stroke="#252c63" stroke-width="1.5"/>
 <rect class="edge" pathLength="1000" x="1" y="1" width="598" height="298" rx="17" fill="none" stroke="#4c8dff" stroke-width="2.5"/>
-<text x="32" y="46" class="m" font-size="12" letter-spacing="3" fill="#4c8dff">LAB 05</text>
+<text x="32" y="46" class="m" font-size="12" letter-spacing="3" fill="#4c8dff">LAB 06</text>
 <text x="32" y="88" class="m" font-size="34" font-weight="700" fill="#4c8dff">watchlab</text>
 <text x="32" y="122" class="s" font-size="16" fill="#c3c9f5">Public addresses in, balances out.</text>
 <line x1="32" y1="148" x2="420" y2="148" stroke="#252c63"/>

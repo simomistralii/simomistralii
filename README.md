@@ -22,6 +22,7 @@ It does not solve P vs NP. It shows why the problem is hard, with code you can r
   <a href="https://github.com/simomistralii/np-lab"><img src="assets/card-np-lab.svg" width="49%" alt="np-lab: where brute force hits the exponential wall"></a>
   <a href="https://github.com/simomistralii/pcc-lab"><img src="assets/card-pcc-lab.svg" width="49%" alt="pcc-lab: proof-carrying code in miniature"></a>
   <a href="https://github.com/simomistralii/ecdlp-lab"><img src="assets/card-ecdlp-lab.svg" width="49%" alt="ecdlp-lab: Q = k·P, easy one way, 2^128 the other"></a>
+  <a href="https://github.com/simomistralii/curvecheck"><img src="assets/card-curvecheck.svg" width="49%" alt="curvecheck: curve forensics, with the working shown"></a>
   <a href="https://github.com/simomistralii/hd-wallet-lab"><img src="assets/card-hd-wallet-lab.svg" width="49%" alt="hd-wallet-lab: one BIP-39 phrase, two curves, six addresses"></a>
   <a href="https://github.com/simomistralii/watchlab"><img src="assets/card-watchlab.svg" width="49%" alt="watchlab: public addresses in, balances out"></a>
   <a href="https://github.com/simomistralii/chainlab"><img src="assets/card-chainlab.svg" width="49%" alt="chainlab: a multi-chain platform on nodes you run"></a>
@@ -32,6 +33,7 @@ It does not solve P vs NP. It shows why the problem is hard, with code you can r
 | [np-lab](https://github.com/simomistralii/np-lab) | Ten NP-hard problems, solvers, reductions and benchmarks | `pip install np-hard-lab` |
 | [pcc-lab](https://github.com/simomistralii/pcc-lab) | A tiny language whose verifier writes certificates a small checker re-checks | `pip install pcc-lab` |
 | [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) | Elliptic curve scalar multiplication, and the measured cost of reversing it | `pip install ecdlp-lab` |
+| [curvecheck](https://github.com/simomistralii/curvecheck) | Curve forensics for six curves: seeds re-derived, SafeCurves criteria, a verdict per curve | `python -m curvecheck report` (from a clone) |
 | [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) | BIP-39, BIP-32 and SLIP-0010 derivation for four chains, checked against the published vectors | `pip install hd-wallet-lab` |
 | [watchlab](https://github.com/simomistralii/watchlab) | Read-only balances for public addresses, with key material refused | `pip install watchlab` |
 | [chainlab](https://github.com/simomistralii/chainlab) | Multi-chain reads, indexing and analysis through nodes you run yourself | `pip install chainlab` |
@@ -40,7 +42,7 @@ It does not solve P vs NP. It shows why the problem is hard, with code you can r
 
 <div align="center">
 
-<img src="assets/map.svg" alt="How the six labs relate: np-lab and pcc-lab on hardness and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node" width="100%">
+<img src="assets/map.svg" alt="How the seven labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node" width="100%">
 
 <img src="assets/footer.svg" alt="tested code, measured numbers, stated limits" width="100%">
 
