@@ -148,6 +148,20 @@
       "package": "registry-lab",
       "repo": "registry-lab",
       "tagline": "One table of chains, with a source for every fact."
+    },
+    {
+      "repo": "indexer-lab",
+      "package": "indexer-lab",
+      "command": "indexer-lab sync -c indexer.json",
+      "accent": "#fb7185",
+      "motif": "index",
+      "tagline": "Full address history from nodes you run.",
+      "facts": [
+        "Every block checked against its own hashes",
+        "Native, internal and token transfers by address",
+        "Reorgs rolled back, lying nodes outvoted"
+      ],
+      "note": "No explorer, no hosted API"
     }
   ]
 }
