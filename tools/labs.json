@@ -1,0 +1,83 @@
+{
+  "_comment": "Source text for the profile README figures. Edit here, then run: python tools/render.py",
+  "labs": [
+    {
+      "repo": "np-lab",
+      "package": "np-hard-lab",
+      "accent": "#5ef2ff",
+      "motif": "tour",
+      "tagline": "Where brute force hits the exponential wall.",
+      "facts": [
+        "10 NP-hard problems, an exact solver for each one",
+        "Reductions between them, heuristics where they fit",
+        "Benchmarked against MiniSat, Glucose and CP-SAT"
+      ],
+      "note": "P vs NP: still open"
+    },
+    {
+      "repo": "pcc-lab",
+      "package": "pcc-lab",
+      "accent": "#8b7bff",
+      "motif": "certificate",
+      "tagline": "Proof-carrying code in miniature.",
+      "facts": [
+        "A tiny language with requires, ensures, invariants",
+        "The verifier writes each claim as a JSON certificate",
+        "A small checker re-checks it without trusting the verifier"
+      ],
+      "note": "Farkas proofs, exact fractions"
+    },
+    {
+      "repo": "ecdlp-lab",
+      "package": "ecdlp-lab",
+      "accent": "#ff5ec8",
+      "motif": "curve",
+      "tagline": "Q = k\u00b7P: easy one way, 2^128 the other.",
+      "facts": [
+        "Scalar multiplication five ways, GLV included",
+        "BSGS, Pollard rho, kangaroo, Pohlig-Hellman, MOV",
+        "Attacks measured on toy curves, no real keys broken"
+      ],
+      "note": "secp256k1 and P-256"
+    },
+    {
+      "repo": "hd-wallet-lab",
+      "package": "hd-wallet-lab",
+      "accent": "#2ee6a8",
+      "motif": "tree",
+      "tagline": "One BIP-39 phrase, two curves, six addresses.",
+      "facts": [
+        "Bitcoin, Ethereum, Solana and Cosmos from one phrase",
+        "secp256k1 through BIP-32, ed25519 through SLIP-0010",
+        "Checked against the published test vectors"
+      ],
+      "note": "Educational, unaudited"
+    },
+    {
+      "repo": "watchlab",
+      "package": "watchlab",
+      "accent": "#4c8dff",
+      "motif": "radar",
+      "tagline": "Public addresses in, balances out.",
+      "facts": [
+        "Bitcoin, seven EVM chains and Solana",
+        "Refuses seed phrases and keys, sends nothing",
+        "Public nodes or your own, no API keys needed"
+      ],
+      "note": "Read-only by design"
+    },
+    {
+      "repo": "chainlab",
+      "package": "chainlab",
+      "accent": "#ffb547",
+      "motif": "blocks",
+      "tagline": "A multi-chain platform on nodes you run.",
+      "facts": [
+        "Bitcoin, Ethereum, BNB Chain and Solana",
+        "Explorers and hosted RPC refused in code",
+        "Indexer, analysis, API and a local dashboard"
+      ],
+      "note": "No telemetry, no paid services"
+    }
+  ]
+}
