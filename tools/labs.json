@@ -106,6 +106,20 @@
         "Quorum mode: your nodes' answers, side by side"
       ],
       "note": "Read-only, no keys"
+    },
+    {
+      "repo": "walletlab",
+      "package": "walletlab",
+      "command": "npm run dev",
+      "accent": "#ffe14d",
+      "motif": "vault",
+      "tagline": "A wallet that talks only to your nodes.",
+      "facts": [
+        "Bitcoin, Ethereum, BNB Chain, Polygon and Solana",
+        "Keys made, encrypted and used in the browser",
+        "Only the nodes you configure, held by a guard"
+      ],
+      "note": "Unaudited, testnet-first"
     }
   ]
 }

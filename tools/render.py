@@ -134,7 +134,7 @@ def hero(labs: list[dict]) -> str:
     parts.append(f'<g class="g1" opacity=".55"><text x="70" y="168" class="m" font-size="64" font-weight="700" fill="{CYAN}">{title}</text></g>')
     parts.append(f'<g class="g2" opacity=".55"><text x="70" y="168" class="m" font-size="64" font-weight="700" fill="{PINK}">{title}</text></g>')
     parts.append(f'<text x="70" y="168" class="m" font-size="64" font-weight="700" fill="url(#title)">{title}</text>')
-    parts.append(f'<text x="72" y="214" class="s" font-size="22" fill="{SOFT}">Small, tested Python labs for hard problems.</text>')
+    parts.append(f'<text x="72" y="214" class="s" font-size="22" fill="{SOFT}">Small, tested labs for hard problems.</text>')
     parts.append(f'<text x="72" y="248" class="m" font-size="15" fill="{DIM}">complexity \u00b7 proofs \u00b7 elliptic curves \u00b7 keys \u00b7 chains</text>')
 
     # cycling terminal
@@ -158,7 +158,7 @@ def hero(labs: list[dict]) -> str:
 
     # chips
     x = 70
-    for label in (f"{n} labs", "Python 3.10+", "MIT licensed", "open source"):
+    for label in (f"{n} labs", "Python \u00b7 TypeScript", "MIT licensed", "open source"):
         wpx = text_width(len(label), 13) + 26
         parts.append(
             f'<rect x="{x}" y="346" width="{wpx:.0f}" height="28" rx="14" fill="#0e1440" stroke="{LINE}"/>'
@@ -196,7 +196,7 @@ def hero(labs: list[dict]) -> str:
 
     parts.append(f'<rect class="scan" x="0" y="0" width="{w}" height="60" fill="url(#scan)"/>')
     parts.append(f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="none" stroke="{LINE}"/>')
-    return svg(w, h, "simomistralii: small, tested Python labs for hard problems", css, "\n".join(parts), defs)
+    return svg(w, h, "simomistralii: small, tested labs for hard problems", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- cards
@@ -372,6 +372,23 @@ def motif(kind: str, a: str) -> tuple[str, str]:
         body += f'<text class="ag m" x="66" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="{a}">=</text>'
         body += f'<text x="66" y="128" text-anchor="middle" class="m" font-size="10" fill="{DIM}">your nodes</text>'
         return css, body
+    if kind == "vault":
+        # a padlock that stays put while a signed packet leaves it for one node
+        css = (
+            "@keyframes key{0%,100%{opacity:.35}50%{opacity:1}}.kh{animation:key 2.4s ease-in-out infinite}"
+            "@keyframes pkt{0%{transform:translateX(0);opacity:0}15%,80%{opacity:1}100%{transform:translateX(64px);opacity:0}}"
+            ".pt{animation:pkt 2.4s linear infinite}"
+        )
+        body = (
+            f'<path d="M28 52 V38 a18 18 0 0 1 36 0 V52" fill="none" stroke="{a}" stroke-width="5" stroke-linecap="round"/>'
+            f'<rect x="18" y="50" width="56" height="44" rx="8" fill="#0b1030" stroke="{a}" stroke-width="2.5"/>'
+            f'<circle class="kh" cx="46" cy="68" r="6" fill="{a}"/><rect class="kh" x="43.5" y="70" width="5" height="12" rx="2" fill="{a}"/>'
+            f'<line x1="78" y1="72" x2="112" y2="72" stroke="{a}" stroke-width="2" stroke-dasharray="3 5" stroke-opacity=".7"/>'
+            f'<g class="pt"><rect x="62" y="67" width="14" height="10" rx="2" fill="{a}"/></g>'
+            f'<circle cx="118" cy="72" r="8" fill="#0b1030" stroke="{a}" stroke-width="2"/><circle cx="118" cy="72" r="3" fill="{a}"/>'
+            f'<text x="66" y="118" text-anchor="middle" class="m" font-size="10" fill="{DIM}">signed here</text>'
+        )
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -495,6 +512,13 @@ def labmap(labs: list[dict]) -> str:
     parts.append(f'<path d="M1021 436 L1027 444 L1033 436" fill="none" stroke="{a}" stroke-width="2"/>')
     parts.append(f'<text x="1015" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">built on chainlab</text>')
 
+    # walletlab takes hd-wallet-lab's derivation paths into a browser that signs
+    a = by["walletlab"]["accent"]
+    box("walletlab", 345, 450, "keys that sign, in a browser", 2.0)
+    parts.append(f'<line class="go" x1="457" y1="410" x2="457" y2="442" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<path d="M451 436 L457 444 L463 436" fill="none" stroke="{a}" stroke-width="2"/>')
+    parts.append(f'<text x="445" y="431" text-anchor="end" class="m" font-size="12" fill="{a}">same paths, now signing</text>')
+
     # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
@@ -505,7 +529,7 @@ def labmap(labs: list[dict]) -> str:
         f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses "
         "ecdlp-lab's cost model, and explorerlab is built on chainlab.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
