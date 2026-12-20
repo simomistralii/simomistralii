@@ -481,6 +481,30 @@ def motif(kind: str, a: str) -> tuple[str, str]:
         body += f'<path d="M106 45 l8 6 l-8 6z" fill="{a}"/>'
         body += f'<text x="66" y="126" text-anchor="middle" class="m" font-size="10" fill="{DIM}">one command, all up</text>'
         return css, body
+    if kind == "probe":
+        # bytes mutate under a scan line; one turns red and is caught, then a timing trace pulses
+        css = (
+            "@keyframes flip{0%,30%{fill-opacity:.25}35%,60%{fill-opacity:1}65%,100%{fill-opacity:.25}}"
+            ".flip{fill-opacity:.25;animation:flip 2.4s steps(1) infinite}"
+            "@keyframes scan{0%{transform:translateY(0)}100%{transform:translateY(62px)}}.scan{animation:scan 2.4s ease-in-out infinite alternate}"
+            "@keyframes hit{0%,62%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}.hit{opacity:0;animation:hit 2.4s infinite}"
+            "@keyframes trace{to{stroke-dashoffset:-60}}.trace{stroke-dasharray:6 4;animation:trace 1.6s linear infinite}"
+        )
+        body = ""
+        for row in range(4):
+            for col in range(5):
+                x, y = 10 + col * 22, 12 + row * 18
+                delay = ((row * 5 + col) * 7 % 12) * 0.2
+                body += f'<rect class="flip" style="animation-delay:{delay:.1f}s" x="{x}" y="{y}" width="17" height="12" rx="3" fill="{a}"/>'
+        body += f'<rect class="hit" x="76" y="46" width="17" height="12" rx="3" fill="#fb7185"/>'
+        body += f'<circle class="hit" cx="84.5" cy="52" r="12" fill="none" stroke="#fb7185" stroke-width="2"/>'
+        body += f'<line class="scan" x1="4" y1="10" x2="122" y2="10" stroke="{a}" stroke-width="2" stroke-opacity=".8"/>'
+        body += (
+            f'<path class="trace" d="M8 106 h14 l4 -10 l4 10 h12 l4 -14 l4 14 h12 l4 -6 l4 6 h14 l4 -12 l4 12 h18" '
+            f'fill="none" stroke="{a}" stroke-width="2"/>'
+        )
+        body += f'<text x="66" y="126" text-anchor="middle" class="m" font-size="10" fill="{DIM}">fuzzed, then timed</text>'
+        return css, body
     raise ValueError(f"unknown motif {kind!r}")
 
 
@@ -637,6 +661,11 @@ def labmap(labs: list[dict]) -> str:
     parts.append(f'<path d="M901 612 L909 618 L901 624" fill="none" stroke="{a}" stroke-width="2"/>')
     parts.append(f'<text x="1027" y="570" text-anchor="middle" class="m" font-size="12" fill="{a}">runs them all, end to end</text>')
 
+    # sec-lab fuzzes the parsers and times the secret-handling code of the others
+    a = by["sec-lab"]["accent"]
+    box("sec-lab", 60, 580, "fuzzes and times the others", 4.0)
+    parts.append(f'<text x="60" y="568" class="m" font-size="12" fill="{a}">fuzzes and times the labs above</text>')
+
     # curvecheck adapts ecdlp-lab's attack-cost model: a link that is code
     a = by["curvecheck"]["accent"]
     parts.append(f'<line class="go" x1="560" y1="230" x2="285" y2="326" stroke="{a}" stroke-width="2"/>')
@@ -647,9 +676,9 @@ def labmap(labs: list[dict]) -> str:
         f"{count_word(len(labs))} separate repositories. Most lines are shared ideas; curvecheck reuses "
         "ecdlp-lab's cost model, explorerlab is built on chainlab,</text>"
         f'<text x="600" y="698" text-anchor="middle" class="s" font-size="13" fill="{DIM}">'
-        "rpc-mesh comes out of it, registry-lab holds the facts, and orchestra-lab starts them together.</text>"
+        "rpc-mesh comes out of it, registry-lab holds the facts, orchestra-lab starts them together, and sec-lab attacks them all.</text>"
     )
-    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts; indexer-lab, address history read through rpc-mesh and checked against block hashes; orchestra-lab, the nodes, rpc-mesh and indexer-lab started with one command and checked end to end", css, "\n".join(parts), defs)
+    return svg(w, h, f"Map of the {count_word(len(labs)).lower()} labs: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts; indexer-lab, address history read through rpc-mesh and checked against block hashes; orchestra-lab, the nodes, rpc-mesh and indexer-lab started with one command and checked end to end; sec-lab, fuzzing and timing checks run against the other labs", css, "\n".join(parts), defs)
 
 
 # --------------------------------------------------------------------------- small pieces
