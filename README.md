@@ -8,7 +8,7 @@ Open-source labs, each built around one hard question: what makes a problem hard
 
 - **Complexity and proof:** [np-lab](https://github.com/simomistralii/np-lab) shows where brute force hits the exponential wall, and [pcc-lab](https://github.com/simomistralii/pcc-lab) writes proofs that a small checker re-checks without trusting the verifier.
 - **Elliptic curves:** [ecdlp-lab](https://github.com/simomistralii/ecdlp-lab) measures why Q = k·P is easy one way and infeasible the other, and [curvecheck](https://github.com/simomistralii/curvecheck) audits six standard curves, from their seeds to a plain-words verdict.
-- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else, [walletlab](https://github.com/simomistralii/walletlab) is a browser wallet that signs on your device and talks only to the nodes you configure, [rpc-mesh](https://github.com/simomistralii/rpc-mesh) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum, and [registry-lab](https://github.com/simomistralii/registry-lab) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs they can share, with a pinned source quoted for every fact.
+- **Keys and chains:** [hd-wallet-lab](https://github.com/simomistralii/hd-wallet-lab) derives addresses on four chains from one phrase, [watchlab](https://github.com/simomistralii/watchlab) reads balances of public addresses and refuses keys, [chainlab](https://github.com/simomistralii/chainlab) reads chains through nodes you run yourself, [explorerlab](https://github.com/simomistralii/explorerlab) is a block explorer built on it that reads nothing else, [walletlab](https://github.com/simomistralii/walletlab) is a browser wallet that signs on your device and talks only to the nodes you configure, [rpc-mesh](https://github.com/simomistralii/rpc-mesh) turns several nodes you run into one dependable endpoint, with fallback, health checks and quorum, [registry-lab](https://github.com/simomistralii/registry-lab) is the one table of chain IDs, genesis hashes, endpoints, tokens and ABIs they can share, with a pinned source quoted for every fact, and [indexer-lab](https://github.com/simomistralii/indexer-lab) builds each address's full history, internal transfers included, from your own nodes, checking every block against its hashes before it stores it.
 
 All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walletlab is TypeScript and runs in the browser.
 
@@ -28,6 +28,7 @@ All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walle
   <a href="https://github.com/simomistralii/walletlab"><img src="assets/card-walletlab.svg" width="49%" alt="walletlab: a wallet that talks only to your nodes"></a>
   <a href="https://github.com/simomistralii/rpc-mesh"><img src="assets/card-rpc-mesh.svg" width="49%" alt="rpc-mesh: many nodes you run, used as one"></a>
   <a href="https://github.com/simomistralii/registry-lab"><img src="assets/card-registry-lab.svg" width="49%" alt="registry-lab: one table of chains, with a source for every fact"></a>
+  <a href="https://github.com/simomistralii/indexer-lab"><img src="assets/card-indexer-lab.svg" width="49%" alt="indexer-lab: full address history from nodes you run"></a>
 </p>
 
 | Lab | What it is | Install |
@@ -43,12 +44,13 @@ All of them are MIT licensed. The Python labs run on Python 3.10 or newer; walle
 | [walletlab](https://github.com/simomistralii/walletlab) | A non-custodial browser wallet for five chains: keys encrypted and used on your device, transactions sent only to the nodes you configure | `npm install && npm run dev` (from a clone) |
 | [rpc-mesh](https://github.com/simomistralii/rpc-mesh) | Fallback, rotation, health checks and quorum over several nodes you run, as a library, a CLI and a local endpoint | `pip install git+https://github.com/simomistralii/rpc-mesh` |
 | [registry-lab](https://github.com/simomistralii/registry-lab) | Chain IDs, genesis hashes, CAIP-2 ids, endpoints, tokens and ERC ABIs for 22 chains, each fact quoted from a pinned source and re-derived where possible | `pip install git+https://github.com/simomistralii/registry-lab` |
+| [indexer-lab](https://github.com/simomistralii/indexer-lab) | A self-hosted EVM indexer: native, internal, ERC-20, ERC-721 and ERC-1155 transfers by address, every block checked against its hashes, reorgs rolled back, a local query API | `pip install git+https://github.com/simomistralii/indexer-lab` |
 
 <img src="assets/divider.svg" alt="" width="100%">
 
 <div align="center">
 
-<img src="assets/map.svg" alt="How the eleven labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts" width="100%">
+<img src="assets/map.svg" alt="How the twelve labs relate: np-lab, curvecheck and pcc-lab on hardness, audit and proof; ecdlp-lab, hd-wallet-lab, watchlab and chainlab from one-way math to reading a chain on your own node; explorerlab, a block explorer built on chainlab; walletlab, a browser wallet that signs with the same derivation paths as hd-wallet-lab; rpc-mesh, chainlab's fallback and quorum layer as its own repo; registry-lab, one cited table of chain facts; indexer-lab, address history read through rpc-mesh and checked against block hashes" width="100%">
 
 <img src="assets/footer.svg" alt="tested code, measured numbers, stated limits" width="100%">
 
