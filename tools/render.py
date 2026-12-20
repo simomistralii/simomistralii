@@ -396,7 +396,7 @@ def labmap(labs: list[dict]) -> str:
 
     parts.append(f'<text x="60" y="134" class="m" font-size="12" letter-spacing="2" fill="{DIM}">01 / HARDNESS AND PROOF</text>')
     box("np-lab", 60, 150, "why some problems explode", 0)
-    box("pcc-lab", 915, 150, "proofs a small checker re-checks", 0.6)
+    box("pcc-lab", 915, 150, "proofs a checker re-checks", 0.6)
 
     # the exponential wall between the two top boxes
     pts = []
